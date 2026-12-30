@@ -1,0 +1,15 @@
+rofi.desktop
+rofi-theme-selector.desktop
+qt5ct.desktop
+qt6ct.desktop
+network.cycles.wdisplays.desktop
+gammastep-indicator.desktop
+org.fcitx.Fcitx5.desktop
+fcitx5-configtool.desktop
+org.fcitx.fcitx5-migrator.desktop
+kbd-layout-viewer5.desktop
+gnome-language-selector.desktop
+display-im7.q16.desktop
+info.desktop
+nm-connection-editor.desktop
+blueman-manager.desktop

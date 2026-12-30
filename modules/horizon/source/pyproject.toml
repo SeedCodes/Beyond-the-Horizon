@@ -1,0 +1,95 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "linxpad"
+version = "1.6.0"
+description = "A macOS-style fullscreen application launcher for Linux (X11 + Wayland)"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.11"
+authors = [{ name = "Andrianos Papamarkou", email = "papamarkoua@gmail.com" }]
+keywords = ["launcher", "linux", "pyqt6", "desktop"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: X11 Applications :: Qt",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = ["PyQt6>=6.4", "watchdog>=3.0"]
+
+[project.optional-dependencies]
+# Install dev tools with: pip install -e ".[dev]"
+dev = [
+    "pytest>=7.0",
+    "pytest-qt",
+    "pytest-cov",
+    "hypothesis>=6.0",
+    "ruff",
+    "black",
+    "build",
+    "twine",
+    "mypy",
+]
+
+[project.scripts]
+linxpad = "linxpad.main:main"
+
+[project.urls]
+Homepage = "https://github.com/apapamarkou/linxpad"
+Issues = "https://github.com/apapamarkou/linxpad/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/linxpad"]
+include = ["src/linxpad/icons/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+pythonpath = ["src"]
+
+[tool.ruff]
+src = ["src"]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = false
+
+# PyQt6 stubs: pyqtSignal(...) is flagged for a missing "arguments" kwarg (stub quirk, signals work at runtime).
+[[tool.mypy.overrides]]
+module = ["linxpad.core.scanner_worker", "linxpad.services.websearch", "linxpad.services.filesearch", "linxpad.utils.single_instance"]
+disable_error_code = ["call-arg", "union-attr"]
+
+# PyQt6 stubs declare many Qt getters as Optional (parent(), screen(), layout items, pixmaps), flagged as union-attr/arg-type/call-overload/call-arg;
+# Qt guarantees non-None here. Also: paint/wheelEvent overrides narrow Optional arguments (override); Qt-icon locals and drag payload lists
+# are inference limits (var-annotated, operator); QObject mixin filters pass a parent (arg-type); grid_view assigns an Optional scene (assignment).
+[[tool.mypy.overrides]]
+module = ["linxpad.ui.*"]
+disable_error_code = ["call-arg", "union-attr", "arg-type", "call-overload", "override", "assignment", "var-annotated", "operator"]
+
+# watchdog's Observer is a runtime-selected alias, not a static type.
+[[tool.mypy.overrides]]
+module = ["linxpad.services.desktop_watcher"]
+disable_error_code = ["valid-type"]
+
+# Config loader assigns Application|Folder via a shared section loop keyed by type at runtime.
+[[tool.mypy.overrides]]
+module = ["linxpad.services.config"]
+disable_error_code = ["assignment"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]

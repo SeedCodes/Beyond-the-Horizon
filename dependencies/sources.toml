@@ -1,0 +1,37 @@
+[horizon]
+repository = "https://github.com/apapamarkou/linxpad.git"
+commit = "766ec6ea3711becb2c192094553a1b3b8d505fea"
+license = "GPL-3.0-or-later"
+distribution = "bundled-modified-source"
+
+[icons]
+repository = "https://github.com/vinceliuice/Colloid-icon-theme.git"
+commit = "ceac6608ecd0e40025cbc2ebbd32bf0e0f4ebc6a"
+variant = "nord"
+theme = "Colloid-Nord-Dark"
+license = "GPL-3.0"
+
+[cursor]
+repository = "https://github.com/ful1e5/Bibata_Cursor.git"
+version = "v2.0.7"
+commit = "35ccfe209a808e40d6c2ca60a46cbe4faf68b690"
+variant = "Bibata-Modern-Ice"
+license = "GPL-3.0"
+url = "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Ice.tar.xz"
+sha256 = "a68cae60c4dc706350e194ebc91c5fe48bc7bc9d59e119555834a2a7ee5078ef"
+size = 1701468
+
+[lucide]
+repository = "https://github.com/lucide-icons/lucide"
+distribution = "bundled-iconify-dataset"
+license = "ISC AND MIT"
+last_modified = 1798445012
+upstream_revision = "unresolved"
+sha256 = "cd5eb67a87afb8a9e7ac64a7eeee1e539260853b5da28b96cfc18d3777d011cd"
+
+[simple_icons]
+repository = "https://github.com/simple-icons/simple-icons"
+distribution = "bundled-iconify-dataset"
+version = "16.42.0"
+license = "CC0-1.0"
+sha256 = "ba6c502ddf2cad59ae296ce5eb35ee6cbb2961cec2a16a1bcf8eee75f962264c"

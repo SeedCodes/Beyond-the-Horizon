@@ -1,0 +1,23 @@
+# Appearance
+fonts-inter
+fonts-jetbrains-mono
+
+# Terminal
+zsh
+starship
+zsh-autosuggestions
+zsh-syntax-highlighting
+
+# Horizon runtime
+python3
+python3-pyqt6
+python3-pyqt6.qtsvg
+python3-watchdog
+layer-shell-qt
+qt6-wayland
+git
+curl
+tar
+xz-utils
+ca-certificates
+libgtk-3-bin

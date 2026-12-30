@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Pytest
+.pytest_cache/
+
+
+# Ruff / Black
+.ruff_cache/
+
+# Packaging output
+packaging/output/
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Dev container shell history (local only)
+.devcontainer/.bash_history
+
+.agents/
+.kilo/
+.kiro/
+
+# Coverage / test artifacts
+.coverage
+htmlcov/
+.hypothesis/
+
+# KDE folder metadata
+.directory
+Archive.zip

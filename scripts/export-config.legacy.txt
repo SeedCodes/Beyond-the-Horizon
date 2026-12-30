@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
+DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
+COSMIC="$CONFIG/cosmic"
+BUNDLE="com.system76.CosmicThemeBundle.beyond-the-horizon-2"
+
+echo "===== EXPORTING APPEARANCE ====="
+
+mkdir -p "$ROOT/modules/appearance/config"
+
+for component in Builder Theme Package Background; do
+    cp -a "$COSMIC/$BUNDLE.$component" \
+        "$ROOT/modules/appearance/config/"
+done
+
+echo "===== EXPORTING WALLPAPER ====="
+
+mkdir -p "$ROOT/assets/wallpapers"
+
+cp "$DATA/cosmic/$BUNDLE.wallpapers/"*.png \
+    "$ROOT/assets/wallpapers/"
+
+echo "===== EXPORTING PANEL ====="
+
+mkdir -p "$ROOT/modules/panel/config"
+
+cp -a "$COSMIC/com.system76.CosmicPanel.Panel" \
+    "$ROOT/modules/panel/config/"
+
+cp -a "$COSMIC/com.system76.CosmicPanel" \
+    "$ROOT/modules/panel/config/"
+
+echo "===== EXPORTING DOCK ====="
+
+mkdir -p "$ROOT/modules/dock/config"
+
+cp -a "$COSMIC/com.system76.CosmicPanel.Dock" \
+    "$ROOT/modules/dock/config/"
+
+echo "===== EXPORTING TERMINAL ====="
+
+cp "$HOME/.zshrc" \
+    "$ROOT/modules/terminal/zshrc"
+
+cp "$CONFIG/starship.toml" \
+    "$ROOT/modules/terminal/starship.toml"
+
+echo "===== EXPORTING HORIZON SETTINGS ====="
+
+mkdir -p "$ROOT/modules/horizon/config"
+
+cp "$CONFIG/linxpad/settings.conf" \
+    "$ROOT/modules/horizon/config/"
+
+echo
+echo "Configuration export completed."
+echo "Review exported files before publishing."

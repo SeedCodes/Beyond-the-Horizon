@@ -1,0 +1,42 @@
+# ===== HISTORY =====
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_REDUCE_BLANKS
+
+# ===== COMPLETION =====
+autoload -Uz compinit
+compinit
+
+# ===== NAVIGATION =====
+setopt AUTO_CD
+setopt INTERACTIVE_COMMENTS
+
+# ===== AUTOSUGGESTIONS =====
+source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#526578"
+
+# ===== PROMPT =====
+eval "$(starship init zsh)"
+
+# ===== SYNTAX HIGHLIGHTING =====
+source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# ===== TERMINAL UTILITIES =====
+alias ls='ls --color=auto'
+alias ll='ls -lah'
+alias la='ls -A'
+alias grep='grep --color=auto'
+
+
+# ===== TERMINAL UTILITIES =====
+alias cls='clear'
+
+
+# ===== SYNTAX COLORS =====
+ZSH_HIGHLIGHT_STYLES[comment]='fg=#71899D'
+export PATH="$HOME/.local/bin:$PATH"
